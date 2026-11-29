@@ -1,7 +1,8 @@
 {
+  "cleanUrls": true,
   "redirects": [
     {
-      "source": "/index.html",
+      "source": "/index",
       "destination": "/",
       "permanent": true
     }
