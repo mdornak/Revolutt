@@ -19,9 +19,9 @@ body { min-height:100vh; margin:0; color:var(--ink); background:var(--paper) url
 .blog-card h2 { margin:12px 0 8px; font-size:32px; font-weight:500; -webkit-text-stroke:.4px currentColor; letter-spacing:-.7px; }
 .blog-card p { margin:0 0 24px; color:#717173; }
 .blog-card-category { color:#717173; font-size:18px; font-weight:500; -webkit-text-stroke:.25px currentColor; }
+.blog-card time { color:#717173; font-size:16px; }
 .blog-card--news { padding:32px 36px; }
 .blog-card--news h2 { margin:12px 0 8px; }
-.blog-card--news time { color:#717173; font-size:16px; }
 a { color:inherit; text-decoration:none; }
 .wrap { width:min(1450px,calc(100% - 48px)); margin:auto; }
 .site-header { height:82px; display:flex; align-items:center; }
