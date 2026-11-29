@@ -13,7 +13,7 @@ body { min-height:100vh; margin:0; color:var(--ink); background:var(--paper) url
 .article-page .content h2 { margin:28px 0 14px; font-size:20px; font-weight:700; letter-spacing:0; }
 .article-page .content h3 { margin:24px 0 12px; font-size:18px; font-weight:700; }
 .article-meta { margin:0 0 8px; color:#717173; font-size:18px !important; line-height:1.4 !important; }
-.article-author { margin:0 0 42px; color:#1d4ed8; font-size:18px !important; font-weight:600; line-height:1.4 !important; }
+.article-author { margin:0 0 42px; color:#1d4ed8; font-size:18px !important; font-weight:500; line-height:1.4 !important; }
 .blog-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px; width:100%; margin:140px auto 0; text-align:left; }
 .blog-card { display:flex; min-height:280px; flex-direction:column; align-items:flex-start; padding:32px 36px; background:#F7F7F7; border-radius:24px; }
 .blog-card h2 { margin:12px 0 8px; font-size:32px; font-weight:500; -webkit-text-stroke:.4px currentColor; letter-spacing:-.7px; }
