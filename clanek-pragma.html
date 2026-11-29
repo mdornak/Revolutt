@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Od výzkumu k reálnému provozu: modely pro strukturovaná data | Revolutt</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32.png">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="article-page">
+  <div class="wrap">
+    <header class="site-header"><a href="/" aria-label="Domů"><img src="logo_.png" alt="Studio Forma"></a></header>
+    <main class="content">
+      <h1>Od výzkumu k reálnému provozu: škálování základního modelu pro strukturovaná data v produkci</h1>
+      <p class="article-meta">Novinky · 21. října 2026</p>
+      <p class="article-author">Přispěvatel Revolutu</p>
+      <p>Jak provozovat základní model nad desítkami milionů zákazníků v reálném čase a zároveň dodržet přísná pravidla bankovnictví? Revolut v článku popisuje, jak převádí výzkumné modely pro finanční data do každodenního provozu.</p>
+      <h2>Od výzkumu k produkci</h2>
+      <p>Model PRAGMA, vyvinutý ve spolupráci s NVIDIA, pracuje s posloupnostmi bankovních událostí a byl předtrénován na anonymizovaných uživatelských historiích. V současnosti pomáhá například s rozpoznáváním předplatných a opakovaných plateb, okamžitým posuzováním úvěrů a doporučeními v aplikaci.</p>
+      <h2>Data a rychlé zpracování</h2>
+      <p>Jednou z hlavních výzev je včas sestavit úplnou a konzistentní historii uživatele z několika systémů. Interní datová platforma proto události sjednocuje, rekonstruuje aktuální stav transakcí a připravuje data předem. Model tak může při požadavku rychle načíst hotovou posloupnost místo náročného zpracování od začátku.</p>
+      <p>Pro efektivní provoz na grafických procesorech Revolut používá společný základní model s menšími adaptéry pro jednotlivé úlohy, dávkové zpracování více požadavků a automatizované nasazování. U důležitých finančních rozhodnutí jsou součástí návrhu také reprodukovatelnost, auditní záznamy a možnost vysvětlit výsledek.</p>
+      <h2>Kombinace modelů</h2>
+      <p>Modely posloupností událostí dobře zachycují historii chování, ale hůře fungují u nových zákazníků bez historie nebo u údajů, které nemají časovou posloupnost. Revolut proto doplňuje PRAGMA modelem STRIDER pro strukturovaná data, zaměřeným mimo jiné na úvěrové riziko a odhalování podvodů. Kombinace obou přístupů může spojit interní kontext chování s dalšími strukturovanými informacemi.</p>
+      <h2>Hlavní poznatky</h2>
+      <p>Článek zdůrazňuje, že produkční nasazení základního modelu stojí především na kvalitní datové platformě, předzpracování dat mimo kritickou cestu požadavku, neměnných a auditovatelných vstupech a efektivním sdílení výpočetních zdrojů. Pro různé typy dat a úloh je také vhodné kombinovat různé rodiny modelů místo snahy řešit vše jedinou architekturou.</p>
+      <p><a href="https://www.revolut.com/blog/post/fromresearchtorealtime/" target="_blank" rel="noopener noreferrer">Původní článek na webu Revolutu</a></p>
+    </main>
+  </div>
+  <nav class="page-links" aria-label="Odkazy v patičce">
+    <a href="blog.html">Blog</a><a href="ochrana-osobních-udaju.html">Ochrana osobních údajů</a><a href="kontakt.html">Kontakt</a>
+  </nav>
+</body>
+</html>
