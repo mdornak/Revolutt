@@ -12,9 +12,58 @@
   <div class="wrap">
     <header class="site-header"><a href="/" aria-label="Domů"><img src="logo_.png" alt="Studio Forma"></a></header>
     <main class="content">
-      <p class="eyebrow">Novinky · 13. listopadu 2026</p>
+      <p class="eyebrow">Novinky · 13. listopadu 2026 · Tým Revolut</p>
       <h1>Výpadek z 20. října: technický přehled</h1>
-      <p>Podrobnosti o příčině, rozsahu a řešení tohoto výpadku zatím nebyly doplněny.</p>
+      <p>Dne 20. října kolem 06:00 UTC zasáhl výpadek napájení část infrastruktury Google Cloud, kterou využíváme v Londýně. Během výpadku řada zákazníků Revolutu nemohla platit, vybírat hotovost ani se dostat do aplikace a zkontrolovat zůstatek.</p>
+      <p>Chápeme, že tato situace způsobila stres a komplikace, a omlouváme se za dobu, kterou obnovení služeb trvalo. Přestože byl přístup k účtům omezený, všechny účty, peníze zákazníků i jejich data zůstaly v bezpečí.</p>
+      <p>Naše systémy jsou navržené tak, aby podobné výpadky zvládly. Tentokrát však záložní systémy nepřevzaly provoz podle očekávání.</p>
+      <p>Tento článek popisuje příčinu výpadku, proč obnova trvala déle, než měla, a jaká opatření zavádíme, aby se podobná situace neopakovala.</p>
+
+      <h2>Co se stalo?</h2>
+      <p>Revolut funguje v několika cloudových regionech. Databáze zasažené výpadkem jsou provozovány ve třech samostatných datových centrech (zónách A, B a C) v londýnském regionu Google Cloud. Pro případ rozsáhlejšího výpadku regionu máme repliky také v jiném regionu.</p>
+      <p>Dne 20. října kolem 06:00 UTC přišla jedna datová zóna (zóna B) o napájení a některé databáze nedokázaly bezpečně přepnout provoz do jiné zóny.</p>
+      <p>O tom, která replika databáze může přijímat nové transakce, rozhodují koordinační servery. Pracují ve skupinách po pěti a jsou rozmístěné ve třech zónách. K dosažení kvóra, tedy většinové shody, jsou potřeba alespoň tři servery z každé skupiny.</p>
+      <p>V některých skupinách byl už před výpadkem napájení jeden server mimo provoz, ale naše monitorování na to neupozornilo. Když v zóně B vypadly další dva servery, zůstaly v těchto skupinách pouze dva. To k dosažení shody nestačilo. Některé nástroje, které naši technici používali k monitorování a obnově databází, navíc také závisely na zóně B, což nápravu dále zdrželo.</p>
+      <p>Díky záložnímu zpracování se během výpadku podařilo uskutečnit část karetních plateb.</p>
+      <ul>
+        <li>Do 12:40 UTC 20. října znovu fungovalo schvalování karet a platby v obchodech.</li>
+        <li>Od 15:45 UTC zákazníci postupně získávali přístup do aplikace, mohli kontrolovat aktuální zůstatky a zadávat převody. Některé platby provedené během výpadku se v aplikaci zobrazily se zpožděním.</li>
+        <li>Do 17:15 UTC byly obnoveny všechny zbývající služby.</li>
+      </ul>
+
+      <h2>Co se nepovedlo?</h2>
+      <p>Naše databázová infrastruktura využívá repliky ve třech samostatných londýnských zónách. Další replika v jiném regionu slouží k obnově při výpadku celého regionu. Pokud jedna zóna přestane fungovat, správce přepnutí má aktivovat repliku databáze v jiné zóně. Kubernetes samostatně přesouvá zasažené aplikace na funkční servery.</p>
+      <p>Správce přepnutí v každé replice používá distribuované úložiště konfigurace (DCS), které určuje, která replika může převzít provoz. Koordinační servery hlasováním většiny, označovaným jako kvórum, rozhodují, která replika databáze bude primární. Servery jsou rozdělené do skupin po pěti ve třech zónách a každá skupina potřebuje k dosažení kvóra alespoň tři servery.</p>
+      <p>Před výpadkem byly v zasažených skupinách dostupné jen čtyři z pěti serverů DCS. Po výpadku napájení v zóně B už zbývající dva servery nedokázaly vytvořit kvórum. Správce přepnutí proto nemohl určit novou primární repliku.</p>
+      <p>Později jsme zjistili, že při některých běžných výměnách serverů nebyly všechny skupiny obnoveny na plný počet pěti členů. Zbývající čtyři servery mohly dál fungovat, takže zákazníci nepocítili okamžité přerušení. Nedostali jsme však upozornění, že jeden člen skupiny chybí, dokud ještě byl čas jej obnovit.</p>
+      <p>První zprávy naznačovaly, že mohlo být zasaženo několik cloudových regionů včetně záložního. Některé naše monitorovací nástroje byly také mimo provoz, a proto nám chvíli trvalo zjistit rozsah problému. Jakmile jsme potvrdili, že výpadek napájení zasáhl pouze zónu B v Londýně a zóny A a C zůstaly dostupné, pokračovali jsme v obnově služeb v těchto dvou zónách podle plánu pro výpadek jedné zóny.</p>
+
+      <h2>Co obnovu zdrželo</h2>
+      <h3>Obnova PostgreSQL</h3>
+      <p>Po obnovení kvóra DCS zůstaly některé clustery PostgreSQL pouze pro čtení, protože zpoždění replikace bránilo automatickému přepnutí. Technici museli ověřit stav replik a určit bezpečný postup obnovy. Spolupracujeme přímo s Google Cloud, abychom přesněji porozuměli předpokládanému poklesu výkonu infrastruktury a jeho vlivu na obnovu databází.</p>
+      <h3>Výpadky podpůrných nástrojů</h3>
+      <p>Naše hlavní instance pro zobrazování databázových metrik byla umístěná v zóně B. Technici proto museli distribuovanou topologii databází diagnostikovat pomocí protokolů a nástrojů příkazového řádku. Než mohla naplno začít náprava, vytvořili také provizorní samostatné monitorovací instance v dostupných zónách.</p>
+
+      <h2>Co měníme</h2>
+      <p>Aby výpadek jedné zóny už nemohl způsobit tak rozsáhlé přerušení služeb, zavedli jsme okamžitá opatření a zahájili také dlouhodobá zlepšení.</p>
+      <p><strong>K 13. listopadu jsme:</strong></p>
+      <ul>
+        <li>odstranili hlavní příčinu a vyřešili související zhoršení stavu koordinačních serverů, čímž jsme obnovili plnou funkčnost přepínání;</li>
+        <li>provedli důkladnou analýzu hlavní příčiny s cílem posílit provozní odolnost a omezit budoucí rizika;</li>
+        <li>nasadili vylepšení systémů pro okamžité zpracování storen karetních plateb po vyřízení fronty transakcí zpracovaných v zastoupení (STIP);</li>
+        <li>vylepšili monitorování databází, aby zůstalo dostupné i při výpadku jedné zóny.</li>
+      </ul>
+      <p><strong>Právě zavádíme tyto architektonické a provozní změny:</strong></p>
+      <ul>
+        <li><strong>Důkladnější testování přepnutí mezi zónami:</strong> náš program testování obnovy po havárii pokrývá širokou škálu scénářů. Testy jsme rozšířili o podmínky zjištěné při tomto incidentu a zvýšili jejich četnost.</li>
+        <li><strong>Včasnější upozornění při snížení redundance:</strong> zavedli jsme komplexní monitorování členství v clusterech DCS, stavu hlasujících serverů a odolnosti clusteru vůči výpadkům, abychom včas poznali riziko ztráty kvóra. Zavádíme také průběžné monitorování celého řetězce upozornění, které odhalí problémy při jejich vytváření nebo doručování. Přidáváme varování při blížícím se vyčerpání cloudových kvót a nedostatku síťových adres potřebných pro přepnutí zóny. Při testech ověříme také obnovení služeb při běžném zatížení.</li>
+        <li><strong>Odolnější podpůrné komponenty a nástroje:</strong> vylepšujeme nástroje, aby obnova byla efektivnější a při výpadku zóny vyžadovala méně ručních zásahů. Změny testujeme v rámci stávajících cvičení obnovy.</li>
+        <li><strong>Vyváženější rozmístění databází a DCS mezi zónami:</strong> repliky databází už mezi zónami rozmisťujeme, náš proces nasazování však při umísťování prvního serveru ve skupině upřednostňoval jednu zónu. Měníme pravidlo umísťování a při testech ověříme, že každá skupina dokáže fungovat i při výpadku kterékoli zóny.</li>
+      </ul>
+
+      <h2>Náš závazek</h2>
+      <p>Revolut stavíme s očekáváním, že naše služby budou dostupné nepřetržitě. Dne 20. října jsme tento standard nesplnili.</p>
+      <p>Přestože prvotním spouštěčem byl výpadek externí infrastruktury, naše architektura měla jeho dopady bezproblémově zvládnout. Odstranili jsme bezprostřední nedostatky, které zabránily přepnutí, a klademe vyšší nároky na naše procesy obnovy po havárii. Děkujeme zákazníkům za důvěru, zatímco posilujeme provozní odolnost, aby se podobná situace neopakovala.</p>
       <a class="back-link" href="blog.html">← Zpět na blog</a>
     </main>
   </div>
