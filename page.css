@@ -3,6 +3,8 @@
 html { min-height:100%; }
 body { min-height:100vh; margin:0; color:var(--ink); background:var(--paper) url('landing_page_desktop.png') center center / cover fixed no-repeat; font-family:Arial,Helvetica,sans-serif; }
 .blog-page { background:#fff; }
+.white-page { background:#fff; }
+.white-page .content { background:transparent; }
 .blog-page .content { width:100%; padding-left:0; padding-right:0; background:transparent; }
 .blog-page h1 { font-size:clamp(46px,7.5vw,78px); font-weight:500; -webkit-text-stroke:.9px currentColor; text-align:center; }
 .article-page { background:#fff; }
