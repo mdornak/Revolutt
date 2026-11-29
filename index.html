@@ -65,11 +65,14 @@
     .card p { max-width:280px; margin:0; color:var(--muted); font-size:13px; line-height:1.65; }
     footer { padding:27px 0; color:var(--muted); font-size:12px; }
     .footer-inner { display:flex; justify-content:space-between; gap:20px; }
+    .desktop-links { position:fixed; z-index:5; left:24px; bottom:22px; display:flex; gap:24px; color:#49554e; font-size:13px; }
+    .desktop-links a:hover { color:#66852b; text-decoration:underline; text-underline-offset:3px; }
     @media (max-width:760px) {
       html, body { height:auto; overflow-x:hidden; overflow-y:auto; overscroll-behavior-y:auto; }
       html { background:#f6f5f1 url('landing_page_mobil.png') center center / cover fixed no-repeat; }
       body { min-height:125svh; background-image:url('landing_page_mobil.png'); background-position:center top; background-size:100% 125svh; background-attachment:scroll; }
       .wrap { width:min(100% - 36px, 560px); }
+      .desktop-links { display:none; }
       .site-header { height:70px; }
       .site-header img { width:112px; max-height:40px; }
       nav { gap:17px; }
@@ -117,5 +120,10 @@
       </section>
     </main>
   </div>
+  <nav class="desktop-links" aria-label="Odkazy v patičce">
+    <a href="#blog">Blog</a>
+    <a href="#ochrana-osobnich-udaju">Ochrana osobních údajů</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
 </body>
 </html>
