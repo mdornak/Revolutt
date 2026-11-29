@@ -41,7 +41,7 @@ p { margin:0 0 18px; }
 .post-meta { color:var(--muted); font-size:13px; }
 .back-link { display:inline-block; margin-top:14px; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
 .page-links { position:fixed; z-index:5; right:24px; bottom:22px; display:flex; justify-content:flex-end; gap:24px; color:var(--ink); font-size:12px; font-weight:600; text-align:right; }
-.page-links a:hover { color:#717173; text-decoration:underline; text-underline-offset:3px; }
+.page-links a:hover { color:#000; text-decoration:underline; text-underline-offset:3px; }
 @media(max-width:760px) {
   body { min-height:100svh; background-image:url('landing_page_mobil.png'); background-position:center top; background-size:100% 125svh; background-attachment:scroll; }
   .wrap { width:min(100% - 36px,560px); }
