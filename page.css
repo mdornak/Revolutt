@@ -4,7 +4,7 @@ html { min-height:100%; }
 body { min-height:100vh; margin:0; color:var(--ink); background:var(--paper) url('landing_page_desktop.png') center center / cover fixed no-repeat; font-family:Arial,Helvetica,sans-serif; }
 .blog-page { background:#fff; }
 .blog-page .content { width:100%; background:transparent; }
-.blog-page h1 { font-weight:500; -webkit-text-stroke:.6px currentColor; text-align:center; }
+.blog-page h1 { font-size:clamp(46px,7.5vw,78px); font-weight:500; -webkit-text-stroke:.9px currentColor; text-align:center; }
 .blog-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; width:min(900px,100%); margin:44px auto 0; text-align:left; }
 .blog-card { display:flex; min-height:220px; flex-direction:column; align-items:flex-start; padding:28px; background:#F7F7F7; transition:background .2s; }
 .blog-card:hover { background:#f0f0f0; }
